@@ -24,6 +24,8 @@ hardened examples — **no real credentials, hostnames or private configuration*
 ```text
 .
 ├── .env.example          # Placeholder configuration (copy to .env)
+├── compose.example.yaml  # Hardened example service (copy to compose.yaml)
+├── scripts/validate.sh   # Checks Compose files for security mistakes
 ├── SECURITY.md           # How to report vulnerabilities
 ├── CONTRIBUTING.md       # How to contribute
 └── CODE_OF_CONDUCT.md
@@ -35,13 +37,14 @@ hardened examples — **no real credentials, hostnames or private configuration*
 
    ```bash
    cp .env.example .env
+   cp compose.example.yaml compose.yaml
    ```
 
 2. Edit `.env` locally. Never commit it — `.gitignore` already excludes it.
-3. Add your services in a `compose.yaml`, following the principles above,
-   then validate and start the stack:
+3. Validate the example, then start the stack:
 
    ```bash
+   bash scripts/validate.sh compose.yaml
    docker compose config   # renders the effective configuration
    docker compose up -d
    docker compose ps
