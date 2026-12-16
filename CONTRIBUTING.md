@@ -13,7 +13,7 @@ Thanks for your interest in improving Homelab-Stack.
 ## Workflow
 
 1. Fork the repository and create a branch from `main`.
-2. Make your change and run `./scripts/validate.sh` if present.
+2. Make your change and run `bash scripts/validate.sh`.
 3. If you touched a Compose example, also run `docker compose -f <file> config`.
 4. Open a pull request describing what changed and why, including any
    security-relevant trade-offs.
