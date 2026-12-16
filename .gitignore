@@ -1,0 +1,27 @@
+# Local configuration and secrets — never commit these
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+secrets/
+credentials/
+
+# Persistent service data and backups
+data/
+volumes/
+backups/
+*.tar
+*.tar.gz
+*.zip
+
+# Local Compose override (machine-specific)
+compose.override.yaml
+docker-compose.override.yml
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
