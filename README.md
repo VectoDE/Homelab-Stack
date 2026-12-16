@@ -15,7 +15,7 @@ hardened examples — **no real credentials, hostnames or private configuration*
   `no-new-privileges`, read-only root filesystems where possible and without
   `privileged: true`.
 - **Pinned images.** Pin image tags (ideally digests) and update them
-  deliberately; Dependabot watches GitHub Actions in this repository.
+  deliberately.
 - **Backups before updates.** Back up persistent data before changing images
   or configuration, and test restores.
 
