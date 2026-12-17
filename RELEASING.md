@@ -8,8 +8,7 @@ Homelab-Stack nutzt [Semantic Versioning](https://semver.org/lang/de/)
 - `CHANGELOG.md` führt `[0.1.0] - 2026-12-17`; ein zugehöriger Tag bzw.
   ein GitHub Release ist noch als Owner-Schritt offen (siehe offenes
   Owner-Issue im Repo).
-- Es gibt noch kein `.github/workflows/`-Verzeichnis: Die Muse GitHub
-  App kann aktuell keine Workflows schreiben (HTTP 403, fehlende
+- Es gibt noch kein `.github/workflows/`-Verzeichnis: Die verwendete GitHub-App kann aktuell keine Workflows schreiben (HTTP 403, fehlende
   Workflows-Berechtigung).
 
 ## Welche Nummer steigt?
