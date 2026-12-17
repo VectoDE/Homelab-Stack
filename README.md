@@ -58,6 +58,12 @@ hardened examples — **no real credentials, hostnames or private configuration*
 - Rotate any credential that was ever committed to Git, even briefly.
 - See [SECURITY.md](SECURITY.md) for reporting security issues.
 
+## Changelog and automation
+
+Changes are tracked in [CHANGELOG.md](CHANGELOG.md) using Semantic
+Versioning. CI/CD, security scanning and the automated release process are
+documented in [docs/automation.md](docs/automation.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
