@@ -6,6 +6,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- CI (`ci.yml`), security scanning (`security.yml`) and release
+  (`release.yml`) workflows in `.github/workflows/`.
+- README badges, a versioning/releases section and links to Discussions and
+  the Wiki.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

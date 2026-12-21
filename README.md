@@ -1,5 +1,10 @@
 # Homelab-Stack
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/VectoDE/Homelab-Stack)](https://github.com/VectoDE/Homelab-Stack/releases)
+[![CI](https://github.com/VectoDE/Homelab-Stack/actions/workflows/ci.yml/badge.svg)](https://github.com/VectoDE/Homelab-Stack/actions/workflows/ci.yml)
+[![Security](https://github.com/VectoDE/Homelab-Stack/actions/workflows/security.yml/badge.svg)](https://github.com/VectoDE/Homelab-Stack/actions/workflows/security.yml)
+
 A secure-by-default starting point for a self-hosted homelab stack based on
 Docker Compose. This repository contains documentation, governance files and
 hardened examples — **no real credentials, hostnames or private configuration**.
@@ -58,11 +63,27 @@ hardened examples — **no real credentials, hostnames or private configuration*
 - Rotate any credential that was ever committed to Git, even briefly.
 - See [SECURITY.md](SECURITY.md) for reporting security issues.
 
+## Versioning and releases
+
+This project follows [Semantic Versioning](https://semver.org/): tags are
+`vMAJOR.MINOR.PATCH` (first release `v0.1.0`). Every release is published as a
+GitHub Release with generated notes plus a tarball of the stack examples and a
+SHA-256 checksum file. All changes are listed in [CHANGELOG.md](CHANGELOG.md);
+the full release process is described in [RELEASING.md](RELEASING.md).
+
+- Releases: <https://github.com/VectoDE/Homelab-Stack/releases>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+
 ## Changelog and automation
 
 Changes are tracked in [CHANGELOG.md](CHANGELOG.md) using Semantic
 Versioning. CI/CD, security scanning and the automated release process are
 documented in [docs/automation.md](docs/automation.md).
+
+## Community
+
+- Questions and ideas: [Discussions](https://github.com/VectoDE/Homelab-Stack/discussions)
+- Notes and longer documentation: [Wiki](https://github.com/VectoDE/Homelab-Stack/wiki)
 
 ## License
 

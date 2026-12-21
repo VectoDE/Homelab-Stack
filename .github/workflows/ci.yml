@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck scripts/*.sh
+      - name: Validate compose examples
+        run: bash scripts/validate.sh
+      - name: Render compose config
+        run: docker compose -f compose.example.yaml config -q
+      - name: Refuse tracked environment files
+        run: |
+          tracked="$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$' || true)"
+          test -z "$tracked" || { echo "$tracked"; exit 1; }

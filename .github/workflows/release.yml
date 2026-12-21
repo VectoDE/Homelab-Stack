@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate before release
+        run: bash scripts/validate.sh
+      - name: Build release artefacts
+        run: |
+          version="${GITHUB_REF_NAME}"
+          mkdir -p dist
+          tar -czf "dist/homelab-stack-${version}.tar.gz" \
+            README.md LICENSE CHANGELOG.md SECURITY.md \
+            compose.example.yaml .env.example scripts/
+          cd dist && sha256sum *.tar.gz > checksums.txt
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "Homelab-Stack ${GITHUB_REF_NAME}" \
+            --generate-notes
