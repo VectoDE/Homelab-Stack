@@ -12,6 +12,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - README badges, a versioning/releases section and links to Discussions and
   the Wiki.
 
+### Changed
+- Release workflow can now be started manually for an existing tag and
+  updates an existing release instead of failing when the release already
+  exists.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
