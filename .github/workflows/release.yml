@@ -2,6 +2,12 @@ name: Release
 on:
   push:
     tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Vorhandenes Tag (z. B. v0.1.0), dessen Release-Assets erzeugt werden"
+        required: true
+        type: string
 permissions:
   contents: write
 jobs:
@@ -9,20 +15,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Validate before release
         run: bash scripts/validate.sh
       - name: Build release artefacts
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          version="${GITHUB_REF_NAME}"
+          version="${TAG}"
           mkdir -p dist
           tar -czf "dist/homelab-stack-${version}.tar.gz" \
             README.md LICENSE CHANGELOG.md SECURITY.md \
             compose.example.yaml .env.example scripts/
           cd dist && sha256sum *.tar.gz > checksums.txt
-      - name: Create GitHub Release
+      - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/* \
-            --title "Homelab-Stack ${GITHUB_REF_NAME}" \
-            --generate-notes
+          assets=(dist/*)
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${assets[@]}" --clobber
+          else
+            gh release create "${TAG}" "${assets[@]}" \
+              --title "Homelab-Stack ${TAG}" \
+              --generate-notes
+          fi
