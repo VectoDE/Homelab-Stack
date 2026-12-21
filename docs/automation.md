@@ -1,12 +1,8 @@
 # Automation: CI/CD, security scanning and releases
 
-> **Status / blocker:** The GitHub App used by the automation agent cannot
-> write files under `.github/workflows/` (`403 Resource not accessible by
-> integration`, missing Workflows permission) and no tool is available to
-> create tags/releases or change branch protection. The exact workflow
-> contents are therefore documented here. The repository owner can enable
-> everything by (1) granting the app the Workflows permission, or
-> (2) copying each block below into the named file. Nothing else is missing.
+> **Status:** CI, Security and Release run from `.github/workflows/`.
+> Branch protection, secret scanning and Dependabot are enabled in the
+> repository settings. The sections below describe the configuration.
 
 ## Versioning and releases
 

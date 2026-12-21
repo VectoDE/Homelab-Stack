@@ -5,11 +5,9 @@ Homelab-Stack nutzt [Semantic Versioning](https://semver.org/lang/de/)
 
 ## Ausgangslage
 
-- `CHANGELOG.md` führt `[0.1.0] - 2026-12-17`; ein zugehöriger Tag bzw.
-  ein GitHub Release ist noch als Owner-Schritt offen (siehe offenes
-  Owner-Issue im Repo).
-- Es gibt noch kein `.github/workflows/`-Verzeichnis: Die verwendete GitHub-App kann aktuell keine Workflows schreiben (HTTP 403, fehlende
-  Workflows-Berechtigung).
+- `CHANGELOG.md` führt `[0.1.0] - 2026-12-17`; Tag `v0.1.0` und GitHub
+  Release entstehen über `.github/workflows/release.yml` beim Push des Tags.
+- Die Workflows für CI, Security und Release liegen in `.github/workflows/`.
 
 ## Welche Nummer steigt?
 
@@ -39,10 +37,8 @@ Homelab-Stack nutzt [Semantic Versioning](https://semver.org/lang/de/)
 
 - `.github/closed-issue-checkbox-guard.workflow.yml` liegt bereit und
   muss vom Owner als
-  `.github/workflows/closed-issue-checkbox-guard.yml` aktiviert werden
-  (Workflows-Berechtigung, siehe oben).
-- Sobald Workflows möglich sind: Tag-Workflow ergänzen (Compose- und
-  Validator-Checks, Release-Erstellung) und Branch-Schutz für `main`
-  aktivieren.
+  `.github/workflows/closed-issue-checkbox-guard.yml` aktiviert werden.
+- Der Tag-Workflow (Compose- und Validator-Checks, Release-Erstellung) ist
+  aktiv; Branch-Schutz für `main` ist eingerichtet.
 
 Es werden keine kostenpflichtigen Dienste genutzt.
